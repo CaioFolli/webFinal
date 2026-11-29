@@ -1,0 +1,354 @@
+/* ==========================================
+   Elos - Folha de estilo
+   Cores e fontes tiradas do guia de estilo
+   ========================================== */
+
+/* ---------- Cores do modo claro ---------- */
+:root {
+  --cor-primaria: #1D406C;
+  --cor-secundaria: #5BC190;
+  --cor-titulo: #1D406C;          /* cor dos títulos */
+  --cor-superficie: #FFFFFF;      /* fundo dos cards */
+  --cor-destaque-fundo: #E0E0E0;  /* fundo das imagens e itens ativos */
+  --cor-texto-no-verde: #0E2038;  /* texto escuro em cima do verde */
+  --cinza-medio: #828282;
+  --cinza-escuro: #333333;
+}
+
+/* ---------- Cores do modo escuro ----------
+   O fundo é um azul bem escuro, parecido com a cor primária.
+   As variáveis --bs-... são do próprio Bootstrap. */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0E2038;
+  --bs-body-bg-rgb: 14, 32, 56;      /* mesma cor em RGB (usada pelo bg-body) */
+  --bs-body-color: #E6ECF3;
+  --bs-secondary-color: #A9B8CC;    /* usada pelo text-muted */
+  --bs-border-color: #2C4A70;
+  --bs-secondary-bg: #15304F;
+  --bs-tertiary-bg: #15304F;
+  --bs-secondary-bg-rgb: 21, 48, 79;
+  --bs-tertiary-bg-rgb: 21, 48, 79;
+
+  --cor-titulo: #FFFFFF;
+  --cor-superficie: #15304F;
+  --cor-destaque-fundo: #1B3A5F;
+  --cinza-medio: #A9B8CC;
+  --cinza-escuro: #E6ECF3;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--bs-body-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Títulos usam a fonte Headland One */
+h1, h2, h3, h4, .logo {
+  font-family: 'Headland One', serif;
+  color: var(--cor-titulo);
+}
+
+.logo {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo:hover {
+  color: var(--cor-secundaria);
+}
+
+.titulo-grande {
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+/* ---------- Ícones (arquivos SVG da pasta img) ---------- */
+.icone-img {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+.icone-logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+.icone-lista {
+  width: 2rem;
+  height: 2rem;
+}
+
+.imagem-falsa .icone-img {
+  opacity: 0.5;
+}
+
+/* No modo escuro os ícones ficam brancos */
+[data-bs-theme="dark"] .icone-img {
+  filter: brightness(0) invert(1);
+}
+
+/* Em cima do verde o ícone volta a ser escuro */
+[data-bs-theme="dark"] .card-categoria:hover .icone-img,
+[data-bs-theme="dark"] .card-categoria.selecionado .icone-img {
+  filter: none;
+}
+
+/* ---------- Cards e listas no modo escuro ---------- */
+.card {
+  --bs-card-bg: var(--cor-superficie);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.badge-elos {
+  background-color: var(--cor-destaque-fundo);
+  color: var(--cinza-escuro);
+}
+
+/* ---------- Botões ---------- */
+.btn-elos {
+  background-color: var(--cor-primaria);
+  color: white;
+  border: 1px solid var(--cor-primaria);
+}
+
+[data-bs-theme="dark"] .btn-elos {
+  border-color: #3A6496;
+}
+
+/* No modo escuro os botões com contorno e os links ficam mais claros */
+[data-bs-theme="dark"] .btn-outline-secondary {
+  color: #E6ECF3;
+  border-color: #3A6496;
+}
+
+[data-bs-theme="dark"] a {
+  --bs-link-color-rgb: 169, 200, 235;
+}
+
+/* ---------- Cards de categoria (Alimentos, Roupas...) ---------- */
+.card-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 10px;
+  border: 1px solid var(--cinza-escuro);
+  border-radius: 8px;
+  background-color: var(--cor-superficie);
+  color: var(--cinza-escuro);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Imagem de exemplo (no lugar das fotos) */
+.imagem-falsa {
+  background-color: var(--cor-destaque-fundo);
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--cinza-medio);
+}
+
+.imagem-grande {
+  height: 250px;
+  border-radius: 8px;
+}
+
+/* ---------- Menu lateral do perfil ---------- */
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: var(--cor-destaque-fundo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.menu-lateral .list-group-item {
+  border: none;
+  border-radius: 6px;
+}
+
+.menu-lateral .list-group-item.active {
+  background-color: var(--cor-destaque-fundo);
+  color: var(--bs-body-color);
+}
+
+.menu-lateral i {
+  margin-right: 8px;
+}
+
+/* ---------- Etapas do registro de doação ---------- */
+.etapa {
+  flex: 1;
+  color: var(--cinza-medio);
+  font-size: 0.9rem;
+}
+
+.etapa span {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--cinza-medio);
+}
+
+.etapa.ativa {
+  color: var(--cor-titulo);
+  font-weight: 600;
+}
+
+.etapa.ativa span {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+  color: var(--cor-texto-no-verde);
+}
+
+/* ---------- Abas ---------- */
+.nav-tabs .nav-link {
+  color: var(--cinza-medio);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--cor-titulo);
+  font-weight: 600;
+  border-bottom: 3px solid var(--cor-secundaria);
+}
+
+/* ---------- Barra de progresso das necessidades ---------- */
+.progress {
+  width: 120px;
+  height: 8px;
+}
+
+.progress-bar {
+  background-color: var(--cor-secundaria);
+}
+
+/* ---------- Campos de formulário ---------- */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 0.2rem rgba(91, 193, 144, 0.35);
+}
+
+.form-check-input:checked {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+}
+
+
+/* ==========================================
+   DESTAQUE NO HOVER (mouse em cima)
+   Tudo que é clicável fica com a cor secundária.
+   O texto fica azul escuro em cima do verde para dar para ler.
+   ========================================== */
+
+/* Botões */
+.btn-elos:hover,
+.btn-outline-secondary:hover,
+.btn-outline-secondary.active {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+  color: var(--cor-texto-no-verde);
+}
+
+/* Cards de categoria e categoria escolhida na doação */
+.card-categoria:hover,
+.card-categoria.selecionado {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+  color: var(--cor-texto-no-verde);
+}
+
+/* Cards normais: borda verde */
+.card:hover {
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 1px var(--cor-secundaria);
+}
+
+/* Itens do menu lateral */
+.menu-lateral .list-group-item-action:hover {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-texto-no-verde);
+}
+
+/* Links do menu de cima e das abas: linha verde embaixo */
+.navbar .nav-link:hover,
+.nav-tabs .nav-link:hover {
+  color: var(--cor-titulo);
+  box-shadow: inset 0 -3px 0 var(--cor-secundaria);
+}
+
+/* Itens das listas (necessidades, doações) */
+.list-group-item {
+  transition: border-color 0.2s;
+}
+
+#inst-necessidades .list-group-item:hover,
+#lista-doacoes .list-group-item:hover,
+#historico-perfil .list-group-item:hover {
+  border-left: 4px solid var(--cor-secundaria);
+}
+
+/* Links de texto */
+a:hover {
+  color: var(--cor-secundaria);
+}
+
+/* ---------- Lista de doações com rolagem ---------- */
+.lista-rolavel {
+  max-height: 520px;
+  overflow-y: auto;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+}
+
+/* ---------- Notificações ---------- */
+.notificacao {
+  cursor: pointer;
+}
+
+.notificacao-nova {
+  background-color: rgba(91, 193, 144, 0.12); /* verde bem clarinho */
+  border-left: 4px solid var(--cor-secundaria);
+}
+
+#lista-notificacoes .notificacao:hover {
+  border-left: 4px solid var(--cor-secundaria);
+}
+
+/* Cards das configurações não ganham borda verde no hover */
+.card.sem-hover:hover {
+  border-color: var(--bs-border-color);
+  box-shadow: none;
+}
+
+.card.sem-hover.border-danger:hover {
+  border-color: var(--bs-danger) !important;
+}
+
+/* Informações extras na aba Sobre */
+.dados-instituicao li {
+  margin-bottom: 6px;
+}
+
+.dados-instituicao i {
+  color: var(--cor-secundaria);
+  margin-right: 4px;
+}
+
+/* Celular */
+@media (max-width: 768px) {
+  .titulo-grande {
+    font-size: 2.3rem;
+  }
+}
